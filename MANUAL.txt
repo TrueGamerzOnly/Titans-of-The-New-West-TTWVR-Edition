@@ -1,0 +1,49 @@
+Titans of The New West 2.0 - TTWVR Edition
+==========================================
+
+Standalone VR-adapted release of Titans of The New West 2.0 for TTWVR (1.1.7 / 1.2.0+).
+
+License & Attribution:
+- Based on "Titans of The New West 2.0" (licensed under CC BY-NC-SA 4.0).
+- All original assets, scripts, animations, and ESP belong to the original author(s) of
+  Titans of The New West 2.0.
+- This modified edition is distributed under the same CC BY-NC-SA 4.0 license.
+
+What was changed for TTWVR:
+1. VR Pip-Boy Fix (nvse\plugins\scripts\gr_TTWVR_TotNW.txt):
+   - Disables TotNW's fake *_TNW Pip-Boy replacement (*TNWNoPip = 1) so TTWVR keeps finding the live
+     'pipboyscreen' and 'Omni01' nodes with APP_CULLED == 0.
+   - Positions, rotates, and scales the real 3rd-person Pip-Boy under 'Bip01 L ForeTwist' using TotNW's
+     exact per-armor offsets (T-45d, T-51b, Enclave, Hellfire, Remnants) so it sits cleanly inside
+     TotNW's power armor bracer with full VR screen, touch, and flashlight functionality.
+2. Patched Power Armor & Glove Meshes (70 NIFs):
+   - Stripped all 200 hidden 1st-person duplicate shapes (Arms1P:*, fakearm*, lefthand1P, righthand1P)
+     that TTWVR's Full Body renderer otherwise un-culls on top of 3rd-person arms and hands.
+   - Added smooth wrist skinning gradient (Bip01 L/R Forearm -> Bip01 L/R Hand, matching TTWVR 1.2.0's
+     power armor wrist curve) on 100 forearm shapes while keeping TTWVR's native SetForearmTwist active.
+3. Removed 9 Conflicting Weapon Meshes:
+   - Excluded the 9 weapon NIFs that overwrote TTWVR 1.2.0's VR weapon meshes (Tesla Cannons with
+     ##TCECCell VR reload + knuckles/dog tags with VR right hand mesh). No TTWVR assets are redistributed.
+4. Power Armor One-Handed Accuracy (nvse\plugins\ttwvr_powerarmor_accuracy.dll + .ini):
+   - Standalone xNVSE plugin (no hardcoded TTWVR.dll addresses; scans by string ref & byte pattern).
+   - Grants two-handed aimed accuracy when firing one-handed in power armor (configurable in INI):
+       bOneHandedAimed=1
+       fOneHandedSpreadMult=0.50 (used when bOneHandedAimed=0)
+       fDualWieldSpreadMult=1.0
+       bExcludeHeavyWeapons=1 (excludes TwoHandHandle / TwoHandLauncher / Big Guns)
+   - Log: Documents\My Games\FalloutNV\TTWVR PowerArmor Accuracy.log
+5. VR Power Armor Features (Titans of The New West - VR Perks.esp + config\TNW_TitansVR.ini):
+   - [TitanBody] Wider shoulders & pauldrons in Power Armor (fShoulderWidthOffset=2.5).
+   - [TitanImpact] Fallout 4-style Power Armor landing shockwave (no fall damage + AoE damage & ragdoll):
+       iMode = 0 (off, perk hidden), 1 (always on in PA), 2 (default: "Titan Impact" perk — Lvl 8, STR 8, END 6).
+   - [TitanSmash] Unarmed Power Attacks in Power Armor deal extra damage and ragdoll enemies:
+       iMode = 0 (off, perk hidden), 1 (always on in PA), 2 (default: "Titan Smash" perk — Lvl 10, STR 8, Unarmed 60).
+6. Includes config\TNW_Titans.ini out of the box.
+
+Installation (Mod Organizer 2):
+- Install as a single standalone mod (do NOT enable the original Titans of The New West 2.0 or its INI mod).
+- Place BELOW TTWVR 1.2.0 in MO2's left pane so the patched power armor meshes win.
+- Enable "Titans of The New West.esp" and "Titans of The New West - VR Perks.esp" in the right pane.
+
+Requirements:
+- xNVSE 6.4+, JIP LN NVSE 57.3+, JohnnyGuitar NVSE 5.18+, kNVSE 30+, ShowOff NVSE 1.80+, TTWVR 1.1.7 / 1.2.0+

@@ -1,0 +1,10 @@
+Titans of The New West 2.0 - TTWVR Edition
+
+Licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+Summary:   https://creativecommons.org/licenses/by-nc-sa/4.0/
+Full text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Based on "Titans of The New West 2.0" by Woooombat, under the same license:
+https://www.nexusmods.com/newvegas/mods/78688
+
+Changed for TTWVR by airblack. The changes are listed in MANUAL.txt (README.txt in the download).

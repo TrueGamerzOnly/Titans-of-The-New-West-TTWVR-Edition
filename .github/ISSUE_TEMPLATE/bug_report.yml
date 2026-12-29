@@ -1,0 +1,37 @@
+name: Bug report
+description: Something does not work
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happens, and with which power armor?"
+    validations:
+      required: true
+  - type: input
+    id: modver
+    attributes:
+      label: "Version of this mod"
+      description: "For example d2026.12.20.0"
+    validations:
+      required: true
+  - type: input
+    id: ttwvr
+    attributes:
+      label: "TTWVR version"
+      description: "For example 1.3.1 hotfix 2"
+    validations:
+      required: true
+  - type: input
+    id: headset
+    attributes:
+      label: "Headset, and how it connects"
+      description: "For example Quest 3 with Virtual Desktop, or Pico 4 with SteamVR"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs"
+      description: "Drag in TTWVR PowerArmor Accuracy.log and TTWVR.log from Documents/My Games/FalloutNV. Get them before you start the game again."
+    validations:
+      required: false
